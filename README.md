@@ -34,14 +34,14 @@
       <img alt="is*hosting" src="docs/assets/sponsors/ishosting-on-light.svg" height="24" align="middle">
     </picture>
   </a>
-  &nbsp;&nbsp;&nbsp;&nbsp;
+  
   <a href="https://enzonic.com">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="docs/assets/sponsors/enzonic-on-dark.svg">
       <img alt="Enzonic" src="docs/assets/sponsors/enzonic-on-light.svg" height="36" align="middle">
     </picture>
   </a>
-  &nbsp;&nbsp;&nbsp;&nbsp;
+  
   <a href="https://hostman.com">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="docs/assets/sponsors/hostman-on-dark.svg">
@@ -59,7 +59,7 @@
       <img alt="Neon" src="docs/assets/sponsors/neon-on-light.svg" height="18" align="middle">
     </picture>
   </a>
-  &nbsp;&nbsp;&nbsp;&nbsp;
+  
   <a href="https://thelemail.com">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="docs/assets/sponsors/thelemail-on-dark.svg">
