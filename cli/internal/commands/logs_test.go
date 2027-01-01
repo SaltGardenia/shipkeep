@@ -127,6 +127,36 @@ func TestFollowedLogsPrintEachLineOnce(t *testing.T) {
 	}
 }
 
+func TestFollowedLogsKeepIdenticalLinesFromDifferentSources(t *testing.T) {
+	t.Parallel()
+	now := time.Now().UTC().Truncate(time.Second)
+	at := now.Format(logsTime)
+	// Each answer carries its own objects, as separate reads of the same records do.
+	source := func(instance int, stream string) map[string]any {
+		line := aLine(at, "ready")
+		line["instance"], line["stream"] = instance, stream
+		return line
+	}
+	all := func() []any { return []any{source(0, "stdout"), source(1, "stdout"), source(0, "stderr")} }
+	h, _, ctx := logsServer(t,
+		logsOf(source(0, "stdout")),
+		// The replay of the first record is suppressed, the other two sources are kept.
+		logsOf(all()...),
+		// A final overlapping read repeats all three and adds nothing.
+		logsOf(all()...),
+	)
+	if code := h.app.Run(ctx, logsArgs("--follow")); code != 0 {
+		t.Fatalf("exit %d after Ctrl+C: %s", code, h.err)
+	}
+	shown := strings.Split(strings.TrimSuffix(h.out.String(), "\n"), "\n")
+	slices.Sort(shown)
+	stamp := now.Format("2006-01-02T15:04:05.000Z")
+	want := []string{stamp + " r0 stderr ready", stamp + " r0 stdout ready", stamp + " r1 stdout ready"}
+	if !slices.Equal(shown, want) {
+		t.Fatalf("stdout = %q, want one line per source %q", h.out, want)
+	}
+}
+
 func TestFollowedLogsShowALateLineOlderThanTheFirst(t *testing.T) {
 	t.Parallel()
 	now := time.Now().UTC().Truncate(time.Second)
