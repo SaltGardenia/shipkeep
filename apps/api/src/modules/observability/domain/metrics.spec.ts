@@ -237,9 +237,11 @@ describe('queries', () => {
 
   it('name a full batch of environments in order, and refuse one more', () => {
     // A chart names at most 100 environments, so the batch boundary is what one query may hold.
+    // The suffixes are scrambled (37 is coprime with 100, so each index gives another), so a builder
+    // that sorted them would fail the order below rather than pass it by accident.
     const environments = Array.from(
       { length: 100 },
-      (_, index) => `0190f5a8-7b1c-7e2d-8f3a-${String(index).padStart(12, '0')}`,
+      (_, index) => `0190f5a8-7b1c-7e2d-8f3a-${String((index * 37) % 100).padStart(12, '0')}`,
     );
     expect(new Set(environments).size).toBe(100);
     const selector = `environment_id=~"${environments.join('|')}"`;
