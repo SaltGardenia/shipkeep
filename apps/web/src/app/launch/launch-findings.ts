@@ -64,7 +64,7 @@ import { LaunchStore } from './launch-store';
             <div class="field-label">{{ 'Build' | t }}</div>
             <div class="flex min-w-0 items-center gap-2.5 text-[13px]">
               @if (proposal().build?.type === 'dockerfile') {
-                <sk-brand name="docker" class="size-4 shrink-0 text-fg2" />
+                <sk-brand name="docker" class="size-4 shrink-0" />
                 <span class="min-w-0"
                   >{{ 'From its Dockerfile' | t }}
                   <span class="font-mono text-[12px] break-words text-mute2">{{
@@ -74,7 +74,7 @@ import { LaunchStore } from './launch-store';
               } @else {
                 @if (language(); as spoken) {
                   @if (spoken.brand; as brand) {
-                    <sk-brand [name]="brand" class="size-4 shrink-0 text-fg2" />
+                    <sk-brand [name]="brand" class="size-4 shrink-0" />
                   } @else {
                     <sk-icon name="package" class="shrink-0 text-[16px] text-fg2" />
                   }

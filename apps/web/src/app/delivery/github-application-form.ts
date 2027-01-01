@@ -53,7 +53,7 @@ const REFUSALS: Readonly<Record<string, string>> = {
     <section class="card flex flex-col gap-3 p-5" aria-labelledby="github-create-title">
       <div class="flex flex-wrap items-center gap-3.5">
         <span class="grid size-10 shrink-0 place-items-center rounded-[11px] border border-ctl"
-          ><sk-brand name="github" class="size-5 text-fg"
+          ><sk-brand name="github" class="size-5"
         /></span>
         <div class="min-w-0 flex-[1_1_200px]">
           <h2 id="github-create-title" class="text-[14px] font-medium">

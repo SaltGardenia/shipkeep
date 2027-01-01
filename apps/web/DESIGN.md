@@ -41,7 +41,7 @@ The web UI follows the dashboard and sign-in mockups, screen by screen. This fil
 
 - Design tokens: `@theme` in `src/styles.css`. Use the token classes (`text-mute`, `border-line`, `bg-hover`…), not raw hex values.
 - Fonts: Outfit (dashboard), Geist (sign-in) and Geist Mono (code, identifiers), self-hosted through `@fontsource-variable` because the Content-Security-Policy only allows fonts from `'self'` (ADR 0014).
-- Icons: Tabler outline icons as path data in `src/app/shell/icons.ts` (`<sk-icon>`), stroke 2. Brand marks: Simple Icons path data in `src/app/shell/brands.ts` (`<sk-brand>`), drawn in the current text color.
+- Icons: Tabler outline icons as path data in `src/app/shell/icons.ts` (`<sk-icon>`), stroke 2. Brand marks: path data in `src/app/shell/brands.ts` (`<sk-brand>`), from Simple Icons, and from Devicon for the marks of several colors. They always keep the colors of their brand, never the text color; a brand that writes its mark in black gets its white version, because the app is black.
 - Hosting providers show their own logo files, unchanged and in their colors, from `public/hosts/` (see `NOTICE`). Their price lists are in `fleet/server-shops.ts`, with the day they were read, which the page shows.
 - No inline `style` attributes (CSP `style-src-attr 'none'`). Dynamic values use `[style.x]` bindings, which go through CSSOM.
 
