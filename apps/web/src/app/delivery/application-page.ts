@@ -169,7 +169,7 @@ const IDLE_POLL_MS = 60_000;
             }
             @if (image(); as img) {
               <span class="flex min-w-0 items-center gap-[5px]"
-                ><sk-brand name="docker" class="size-[13px] shrink-0 text-mute" /><span
+                ><sk-brand name="docker" class="size-[13px] shrink-0" /><span
                   class="font-mono break-all"
                   >{{ img }}</span
                 ></span

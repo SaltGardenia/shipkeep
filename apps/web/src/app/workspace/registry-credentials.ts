@@ -89,7 +89,7 @@ interface Loaded {
                 >
                   <span class="flex min-w-0 items-center gap-[7px] font-mono text-[#C8C8CF]">
                     @if (logo(row.server); as mark) {
-                      <sk-brand [name]="mark" class="size-[15px] text-fg3" />
+                      <sk-brand [name]="mark" class="size-[15px]" />
                     } @else {
                       <sk-icon name="lock" class="text-[15px] text-mute" />
                     }

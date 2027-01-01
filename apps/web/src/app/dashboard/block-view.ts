@@ -100,7 +100,7 @@ const cell = (input: CellInput): Cell => (typeof input === 'string' ? { t: input
             <span class="dot" [style.background]="x.dot"></span>
           }
           @if (x.logo) {
-            <sk-brand [name]="x.logo" class="size-[15px] text-fg3" />
+            <sk-brand [name]="x.logo" class="size-[15px]" />
           }
           @if (x.icon) {
             <sk-icon [name]="x.icon" class="text-[15px] text-mute" />

@@ -94,7 +94,7 @@ const UNDERWAY_MS = 3_000;
                     class="flex shrink-0 items-center gap-1.5 rounded-md bg-sel px-2 py-[3px] text-[11px] text-fg3"
                   >
                     @if (r.engine.logo; as logo) {
-                      <sk-brand [name]="logo" class="size-3 text-fg3" />
+                      <sk-brand [name]="logo" class="size-3" />
                     }
                     {{ r.engine.title }}
                   </span>

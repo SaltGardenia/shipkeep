@@ -138,7 +138,7 @@ const DATABASES: readonly Item[] = (
                   <span
                     class="grid size-[38px] shrink-0 place-items-center rounded-[10px] border border-line"
                   >
-                    <sk-brand [name]="r.logo" class="size-5 text-fg2" />
+                    <sk-brand [name]="r.logo" class="size-5" />
                   </span>
                   <div class="min-w-0">
                     <div class="text-[13.5px] font-medium">{{ r.name | t }}</div>
